@@ -1,0 +1,9 @@
+services:
+  garlique-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: garlique-demo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
