@@ -79,7 +79,7 @@ docker compose up -d --build
 
 - [deploy/nginx/demo.spotoris.ru.conf](</Users/nikita/Desktop/garlique (3)/deploy/nginx/demo.spotoris.ru.conf>)
 
-Он проксирует `demo.spotoris.ru` на локальный контейнер `127.0.0.1:8080`.
+Он проксирует `https://demo.spotoris.ru` на локальный контейнер `127.0.0.1:8080` и рассчитан на сервер, где уже есть wildcard TLS-сертификат для `*.spotoris.ru`.
 
 ## Env variables
 
@@ -87,7 +87,7 @@ docker compose up -d --build
 
 ## Статус готовности
 
-Готово для демо-развертывания на сервере с установленными Docker и nginx.
+Готово для демо-развертывания на сервере с установленными Docker, nginx и wildcard TLS для `*.spotoris.ru`.
 
 ## Известные ограничения
 

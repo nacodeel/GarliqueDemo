@@ -7,7 +7,7 @@
 ## Что здесь находится
 
 - `container/default.conf` — nginx-конфиг внутри контейнера для раздачи Vite SPA с fallback на `index.html`.
-- `nginx/demo.spotoris.ru.conf` — конфиг хостового nginx, который проксирует домен на локальный контейнер `127.0.0.1:8080`.
+- `nginx/demo.spotoris.ru.conf` — HTTPS-конфиг хостового nginx, который проксирует домен на локальный контейнер `127.0.0.1:8080`.
 
 ## Архитектурная роль
 
@@ -17,22 +17,21 @@
 
 - multi-stage Docker build
 - docker-compose runtime
-- reverse proxy config для `demo.spotoris.ru`
+- reverse proxy config для `https://demo.spotoris.ru`
 - SPA fallback и базовое кэширование статических ассетов
 
 ## Еще не реализовано
 
-- TLS/Let's Encrypt конфигурация
 - CI/CD pipeline
 - централизованный лог-роутинг
 
 ## Текущий статус
 
-Готово для ручного деплоя на сервер с установленными Docker, Docker Compose plugin и nginx.
+Готово для ручного деплоя на сервер с установленными Docker, Docker Compose plugin, nginx и wildcard-сертификатом для `*.spotoris.ru`.
 
 ## Ближайшие планы
 
-- добавить HTTPS-блок и автоматический выпуск сертификата
+- автоматизировать выпуск и продление сертификатов в отдельном инфраструктурном контуре
 - вынести домен и порт в шаблонизируемый env-driven конфиг при расширении проекта
 
 ## Ограничения и правила расширения
